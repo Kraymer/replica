@@ -16,11 +16,14 @@ BLANK_RSRC = os.path.join(
 
 class TaggerTest(unittest.TestCase):
     def setUp(self):
-        tmp_dir = tempfile.mkdtemp(prefix="replica_")
-        self.demo_file = os.path.join(tmp_dir, "demo.mp3")
-        self.blank_file = os.path.join(tmp_dir, "demo_blank.mp3")
+        self.tmp_dir = tempfile.mkdtemp(prefix="replica_")
+        self.demo_file = os.path.join(self.tmp_dir, "demo.mp3")
+        self.blank_file = os.path.join(self.tmp_dir, "demo_blank.mp3")
         shutil.copyfile(DEMO_RSRC, self.demo_file)
         shutil.copyfile(BLANK_RSRC, self.blank_file)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp_dir)
 
     def test_get_tags(self):
         res = tagger.get_tags(self.demo_file)
